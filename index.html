@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Personal Offline Habit Tracker">
+
+  <title>My Habit Tracker</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Habit<span>Flow.</span></h1>
+      <small>YOUR PERSONAL PROGRESS</small>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Change theme">☀</button>
+  </header>
+
+  <main>
+    <section class="summary">
+      <div>
+        <small>MONTHLY POINTS</small>
+        <h2 id="monthPoints">0</h2>
+        <p id="monthPercent">0% completed</p>
+      </div>
+      <div class="summary-side">
+        <span id="habitCount">0 Habits</span>
+        <span id="daysCount">0 Days</span>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <button id="prevMonth" aria-label="Previous month">‹</button>
+      <h3 id="monthTitle">Month Year</h3>
+      <button id="nextMonth" aria-label="Next month">›</button>
+    </section>
+
+    <nav class="tabs">
+      <button data-view="list" class="active">Checklist</button>
+      <button data-view="graph">Graph</button>
+      <button data-view="both">Combined</button>
+    </nav>
+
+    <section id="listView" class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Daily Checklist</h3>
+          <small>Every completed habit = 1 point</small>
+        </div>
+        <button id="addHabit" class="primary-btn">＋ Add Habit</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="habitTable"></table>
+      </div>
+    </section>
+
+    <section id="graphView" class="panel hidden">
+      <div class="section-heading">
+        <div>
+          <h3>Progress Graph</h3>
+          <small>Daily earned points</small>
+        </div>
+        <span id="graphMax" class="muted">Max: 0</span>
+      </div>
+
+      <div id="chart" class="chart"></div>
+
+      <div class="legend">
+        <span class="red">● Low</span>
+        <span class="green">● Medium</span>
+        <span class="blue">● High</span>
+      </div>
+    </section>
+
+    <section id="historyView" class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Habit History</h3>
+          <small>Search any habit</small>
+        </div>
+      </div>
+
+      <input id="searchHabit"
+        placeholder="Search habit name..."
+        list="habitOptions"
+        autocomplete="off">
+
+      <datalist id="habitOptions"></datalist>
+
+      <div class="history-filters">
+        <select id="historyPeriod">
+          <option value="month">Selected month</option>
+          <option value="year">Selected year</option>
+          <option value="all">All time</option>
+          <option value="custom">Custom range</option>
+        </select>
+
+        <input id="fromDate" type="date" class="hidden">
+        <input id="toDate" type="date" class="hidden">
+      </div>
+
+      <button id="searchBtn" class="primary-btn full">
+        Show History
+      </button>
+
+      <div id="historyResult" class="history-result">
+        Select a habit to view its history.
+      </div>
+    </section>
+
+    <section class="panel settings">
+      <h3>Data & Settings</h3>
+
+      <div class="action-row">
+        <button id="exportBtn">↓ Export Backup</button>
+        <button id="importBtn">↑ Import Backup</button>
+        <input id="importFile" type="file"
+          accept=".json,application/json" hidden>
+      </div>
+
+      <p class="muted">
+        Your personal data is stored on this device.
+      </p>
+
+      <button id="installBtn"
+        class="primary-btn full hidden">
+        Install App
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    Made for your daily progress. ✦
+  </footer>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Add Habit</h3>
+
+      <input id="habitName"
+        maxlength="60"
+        placeholder="Enter habit name">
+
+      <div class="action-row">
+        <button id="cancelModal">Cancel</button>
+        <button id="saveHabit" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
